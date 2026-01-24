@@ -7,7 +7,7 @@ using namespace std;
 
 #define GRID_SIZE 20
 #define CELL_SIZE 20
-#define WINDOW_WIDTH (GRID_SIZE * CELL_SIZE + 16)
+#define WINDOW_WIDTH (GRID_SIZE * CELL_SIZE)
 #define WINDOW_HEIGHT (GRID_SIZE * CELL_SIZE + 60)
 
 enum Direction { UP, DOWN, LEFT, RIGHT };
@@ -266,13 +266,21 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     
     RegisterClassEx(&wc);
     
+    // Calculate the actual window size needed for the client area
+    RECT clientRect = {0, 0, WINDOW_WIDTH, WINDOW_HEIGHT};
+    DWORD windowStyle = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
+    AdjustWindowRect(&clientRect, windowStyle, FALSE);
+    
+    int actualWindowWidth = clientRect.right - clientRect.left;
+    int actualWindowHeight = clientRect.bottom - clientRect.top;
+    
     HWND hwnd = CreateWindowEx(
         0,
         className,
         "Snake Game",
-        WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
+        windowStyle,
         CW_USEDEFAULT, CW_USEDEFAULT,
-        WINDOW_WIDTH, WINDOW_HEIGHT,
+        actualWindowWidth, actualWindowHeight,
         NULL, NULL, hInstance, NULL
     );
     

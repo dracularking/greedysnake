@@ -203,36 +203,44 @@ public:
         TextOut(hdc, WINDOW_WIDTH/2 - 80, WINDOW_HEIGHT/2 + 20, "Press P to Resume", 17);
     }
     
-    void handleKeyPress(WPARAM key) {
+void handleKeyPress(WPARAM key) {
         switch (key) {
             case VK_SPACE:
                 if (gameState == MENU || gameState == GAME_OVER) {
                     initGame();
                     gameState = PLAYING;
+                } else if (gameState == PAUSED) {
+                    gameState = PLAYING;
+                } else if (gameState == PLAYING) {
+                    // Space can act as pause if desired
                 }
                 break;
             case VK_UP:
-                changeDirection(UP);
+            case 'W':
+            case 'w':
+                changeDirection(UP); 
                 break;
             case VK_DOWN:
-                changeDirection(DOWN);
+            case 'S':
+            case 's':
+                changeDirection(DOWN); 
                 break;
             case VK_LEFT:
-                changeDirection(LEFT);
+            case 'A':
+            case 'a':
+                changeDirection(LEFT); 
                 break;
             case VK_RIGHT:
-                changeDirection(RIGHT);
+            case 'D':
+            case 'd':
+                changeDirection(RIGHT); 
                 break;
             case 'P':
-                if (gameState == PLAYING) {
-                    gameState = PAUSED;
-                } else if (gameState == PAUSED) {
-                    gameState = PLAYING;
-                }
+            case 'p':
+                if (gameState == PLAYING) gameState = PAUSED;
+                else if (gameState == PAUSED) gameState = PLAYING;
                 break;
-            case VK_ESCAPE:
-                gameRunning = false;
-                break;
+            case VK_ESCAPE: gameRunning = false; break;
         }
     }
     
@@ -276,18 +284,16 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     UpdateWindow(hwnd);
     
     game = new SnakeGame();
+    // Use timer for smoother gameplay
+    SetTimer(hwnd, 1, 80, NULL); // 80ms per tick ~ 12.5 FPS
     
     MSG msg = {};
     while (GetMessage(&msg, NULL, 0, 0)) {
         TranslateMessage(&msg);
         DispatchMessage(&msg);
-        
-        if (game && game->getGameState() == PLAYING) {
-            game->moveSnake();
-            InvalidateRect(hwnd, NULL, FALSE);
-            Sleep(150);
-        }
     }
+    
+    KillTimer(hwnd, 1);
     
     delete game;
     return (int)msg.wParam;
@@ -295,6 +301,15 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
     switch (uMsg) {
+        case WM_TIMER:
+            if (wParam == 1 && game) {
+                if (game->getGameState() == PLAYING) {
+                    game->moveSnake();
+                    InvalidateRect(hwnd, NULL, FALSE);
+                }
+            }
+            return 0;
+        
         case WM_PAINT: {
             PAINTSTRUCT ps;
             HDC hdc = BeginPaint(hwnd, &ps);

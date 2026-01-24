@@ -8,7 +8,7 @@ using namespace std;
 #define GRID_SIZE 20
 #define CELL_SIZE 20
 #define WINDOW_WIDTH (GRID_SIZE * CELL_SIZE)
-#define WINDOW_HEIGHT (GRID_SIZE * CELL_SIZE + 40)
+#define WINDOW_HEIGHT (GRID_SIZE * CELL_SIZE + 60)
 
 enum Direction { UP, DOWN, LEFT, RIGHT };
 enum GameState { MENU, PLAYING, PAUSED, GAME_OVER };
@@ -173,7 +173,7 @@ public:
         SetBkMode(hdc, TRANSPARENT);
         char scoreText[50];
         sprintf(scoreText, "Score: %d", score);
-        TextOut(hdc, 10, GRID_SIZE * CELL_SIZE + 5, scoreText, strlen(scoreText));
+        TextOut(hdc, 10, GRID_SIZE * CELL_SIZE + 10, scoreText, strlen(scoreText));
     }
     
     void drawMenu(HDC hdc) {

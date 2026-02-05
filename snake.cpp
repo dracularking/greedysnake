@@ -180,9 +180,9 @@ public:
     void drawMenu(HDC hdc) {
         SetTextColor(hdc, RGB(255, 255, 255));
         SetBkMode(hdc, TRANSPARENT);
-        TextOut(hdc, WINDOW_WIDTH/2 - 60, WINDOW_HEIGHT/2 - 40, "SNAKE GAME", 10);
-        TextOut(hdc, WINDOW_WIDTH/2 - 80, WINDOW_HEIGHT/2, "Press SPACE to Start", 19);
-        TextOut(hdc, WINDOW_WIDTH/2 - 70, WINDOW_HEIGHT/2 + 40, "Use Arrow Keys to Move", 22);
+        TextOut(hdc, WINDOW_WIDTH/2 - 60, WINDOW_HEIGHT/2 - 60, "SNAKE GAME", 10);
+        TextOut(hdc, WINDOW_WIDTH/2 - 100, WINDOW_HEIGHT/2 - 10, "Press SPACE to Start", 19);
+        TextOut(hdc, WINDOW_WIDTH/2 - 110, WINDOW_HEIGHT/2 + 30, "Use WASD or Arrow Keys to Move", 31);
     }
     
     void drawGameOver(HDC hdc) {

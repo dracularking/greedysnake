@@ -106,6 +106,7 @@ public:
         
         if (newHead.x == food.x && newHead.y == food.y) {
             score += 10;
+            Beep(1000, 100); // 播放吃到食物的音效
             generateFood();
         } else {
             snake.pop_back();

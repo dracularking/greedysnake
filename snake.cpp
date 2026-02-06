@@ -178,11 +178,21 @@ public:
     }
     
     void drawMenu(HDC hdc) {
-        SetTextColor(hdc, RGB(255, 255, 255));
+        SetTextColor(hdc, RGB(0, 255, 0));
         SetBkMode(hdc, TRANSPARENT);
-        TextOut(hdc, WINDOW_WIDTH/2 - 60, WINDOW_HEIGHT/2 - 60, "SNAKE GAME", 10);
-        TextOut(hdc, WINDOW_WIDTH/2 - 100, WINDOW_HEIGHT/2 - 10, "Press SPACE to Start", 19);
-        TextOut(hdc, WINDOW_WIDTH/2 - 110, WINDOW_HEIGHT/2 + 30, "Use WASD or Arrow Keys to Move", 31);
+        
+        const char* title = "SNAKE GAME";
+        int titleX = (GRID_SIZE * CELL_SIZE - 100) / 2;
+        TextOut(hdc, titleX, 150, title, strlen(title));
+        
+        SetTextColor(hdc, RGB(255, 255, 255));
+        const char* startMsg = "Press SPACE to Start";
+        int startX = (GRID_SIZE * CELL_SIZE - 160) / 2;
+        TextOut(hdc, startX, 250, startMsg, strlen(startMsg));
+        
+        const char* controlMsg = "Use WASD or Arrow Keys";
+        int controlX = (GRID_SIZE * CELL_SIZE - 175) / 2;
+        TextOut(hdc, controlX, 290, controlMsg, strlen(controlMsg));
     }
     
     void drawGameOver(HDC hdc) {
@@ -261,6 +271,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     wc.style = CS_HREDRAW | CS_VREDRAW;
     wc.lpfnWndProc = WindowProc;
     wc.hInstance = hInstance;
+    wc.hIcon = LoadIcon(hInstance, "IDI_ICON1");
+    wc.hIconSm = LoadIcon(hInstance, "IDI_ICON1");
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
     wc.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
     wc.lpszClassName = className;
@@ -295,6 +307,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     game = new SnakeGame();
     // Use timer for smoother gameplay
     SetTimer(hwnd, 1, 80, NULL); // 80ms per tick ~ 12.5 FPS
+    
+    // Force initial paint to show menu immediately
+    InvalidateRect(hwnd, NULL, FALSE);
     
     MSG msg = {};
     while (GetMessage(&msg, NULL, 0, 0)) {

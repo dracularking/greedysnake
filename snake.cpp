@@ -8,7 +8,7 @@ using namespace std;
 #define GRID_SIZE 20
 #define CELL_SIZE 20
 #define WINDOW_WIDTH (GRID_SIZE * CELL_SIZE)
-#define WINDOW_HEIGHT (GRID_SIZE * CELL_SIZE + 60)
+#define WINDOW_HEIGHT (GRID_SIZE * CELL_SIZE + 35)
 
 enum Direction { UP, DOWN, LEFT, RIGHT };
 enum GameState { MENU, PLAYING, PAUSED, GAME_OVER };
